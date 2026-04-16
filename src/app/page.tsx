@@ -1,65 +1,140 @@
-import Image from "next/image";
+import { supabase } from '@/lib/supabase'
+import MetricCard from '@/components/Dashboard/MetricCard'
+import PipelineBar from '@/components/Dashboard/PipelineBar'
+import TodayAppointments from '@/components/Dashboard/TodayAppointments'
+import RecentLeads from '@/components/Dashboard/RecentLeads'
+import { Users, CalendarDays, HeadphonesIcon, TrendingUp } from 'lucide-react'
+import type { Lead } from '@/types'
 
-export default function Home() {
+export const revalidate = 0
+
+async function getLeads(): Promise<Lead[]> {
+  const { data, error } = await supabase
+    .from('leads')
+    .select('*')
+    .order('created_at', { ascending: false })
+  if (error) { console.error(error); return [] }
+  return data as Lead[]
+}
+
+function getTodayStr() {
+  return new Date().toISOString().split('T')[0]
+}
+
+export default async function DashboardPage() {
+  const leads = await getLeads()
+  const today = getTodayStr()
+
+  const todayAppointments = leads.filter(l => l.data_agendamento === today)
+  const humanSupport      = leads.filter(l => l.suporte_humano)
+  const converted         = leads.filter(l => l.etapa_lead === 'Convertido')
+  const recentLeads       = leads.slice(0, 8)
+  const conversionRate    = leads.length > 0 ? Math.round((converted.length / leads.length) * 100) : 0
+
+  const hour = new Date().getHours()
+  const greeting = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite'
+
+  const monthName = new Date().toLocaleDateString('pt-BR', { month: 'long' })
+  const dayName   = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric' })
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div style={{ padding: '0', minHeight: '100vh' }}>
+
+      {/* Hero */}
+      <div style={{
+        position: 'relative',
+        padding: '40px 36px 36px',
+        borderBottom: '1px solid var(--border)',
+        overflow: 'hidden',
+      }}>
+        {/* Glow de fundo */}
+        <div style={{
+          position: 'absolute',
+          top: -60,
+          right: -40,
+          width: 300,
+          height: 300,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(201,149,106,0.12) 0%, transparent 70%)',
+          pointerEvents: 'none',
+        }} />
+        <div style={{
+          position: 'absolute',
+          bottom: -80,
+          left: 40,
+          width: 200,
+          height: 200,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(232,132,122,0.07) 0%, transparent 70%)',
+          pointerEvents: 'none',
+        }} />
+
+        <div style={{ position: 'relative' }}>
+          <div className="animate-fade-up" style={{
+            fontSize: 11,
+            fontWeight: 600,
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            color: 'var(--gold)',
+            marginBottom: 8,
+          }}>
+            {dayName} · {monthName}
+          </div>
+
+          <h1 className="animate-fade-up delay-1 font-display" style={{
+            fontSize: 38,
+            fontWeight: 500,
+            color: 'var(--text-1)',
+            lineHeight: 1.15,
+            letterSpacing: '-0.01em',
+            marginBottom: 8,
+          }}>
+            {greeting},<br />
+            <span className="text-gradient">Harmonize</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="animate-fade-up delay-2" style={{
+            fontSize: 13,
+            color: 'var(--text-2)',
+            fontWeight: 400,
+          }}>
+            {leads.length > 0
+              ? `${leads.length} leads no sistema · ${todayAppointments.length} agendamento${todayAppointments.length !== 1 ? 's' : ''} hoje`
+              : 'Configure o webhook do Baserow para sincronizar os leads'}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      <div style={{ padding: '32px 36px', maxWidth: 1280 }}>
+        {/* Métricas */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(4, 1fr)',
+          gap: 14,
+          marginBottom: 24,
+        }}>
+          <MetricCard title="Total de Leads"       value={leads.length}         subtitle="todos os tempos"         icon={Users}          accent="gold"  delay={0} />
+          <MetricCard title="Agendamentos Hoje"     value={todayAppointments.length} subtitle={today}              icon={CalendarDays}   accent="rose"  delay={80} />
+          <MetricCard title="Suporte Pendente"      value={humanSupport.length}  subtitle="aguardando atendimento" icon={HeadphonesIcon} accent="blush" delay={160} />
+          <MetricCard title="Taxa de Conversão"     value={`${conversionRate}%`} subtitle={`${converted.length} convertidos`} icon={TrendingUp} accent="info" delay={240} />
         </div>
-      </main>
+
+        {/* Pipeline */}
+        <div style={{ marginBottom: 24 }}>
+          <PipelineBar leads={leads} />
+        </div>
+
+        {/* Grid inferior */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: '340px 1fr',
+          gap: 16,
+          alignItems: 'start',
+        }}>
+          <TodayAppointments appointments={todayAppointments} />
+          <RecentLeads leads={recentLeads} />
+        </div>
+      </div>
     </div>
-  );
+  )
 }
