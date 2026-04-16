@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, Users, CalendarDays, HeadphonesIcon } from 'lucide-react'
+import { LayoutDashboard, Users, CalendarDays, HeadphonesIcon, Sparkles } from 'lucide-react'
 
 const navItems = [
   { href: '/',             icon: LayoutDashboard, label: 'Dashboard' },
@@ -16,81 +16,64 @@ export default function Sidebar() {
 
   return (
     <aside style={{
-      width: 220,
+      width: 230,
       minHeight: '100vh',
-      background: 'var(--bg-surface)',
+      background: 'var(--surface)',
       borderRight: '1px solid var(--border)',
       display: 'flex',
       flexDirection: 'column',
-      padding: '0',
       flexShrink: 0,
       position: 'sticky',
       top: 0,
       height: '100vh',
     }}>
-
       {/* Logo */}
       <div style={{
-        padding: '28px 20px 24px',
+        padding: '28px 22px 24px',
         borderBottom: '1px solid var(--border)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          {/* Monograma */}
+        <div style={{
+          width: 40,
+          height: 40,
+          borderRadius: 12,
+          background: 'linear-gradient(135deg, var(--pink) 0%, var(--lavender) 100%)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: '0 4px 14px rgba(232,112,154,0.35)',
+          flexShrink: 0,
+        }}>
+          <Sparkles size={18} color="white" strokeWidth={2} />
+        </div>
+        <div>
           <div style={{
-            width: 38,
-            height: 38,
-            borderRadius: 10,
-            background: 'linear-gradient(135deg, var(--gold-dark), var(--gold))',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            boxShadow: '0 4px 16px var(--gold-glow)',
-          }}>
-            <span style={{
-              fontFamily: 'Cormorant Garamond, serif',
-              fontSize: 18,
-              fontWeight: 600,
-              color: 'var(--bg-base)',
-              lineHeight: 1,
-            }}>H</span>
-          </div>
-          <div>
-            <div style={{
-              fontFamily: 'Cormorant Garamond, serif',
-              fontSize: 17,
-              fontWeight: 600,
-              color: 'var(--text-1)',
-              letterSpacing: '0.02em',
-              lineHeight: 1.1,
-            }}>Harmonize</div>
-            <div style={{
-              fontSize: 10,
-              color: 'var(--gold)',
-              fontWeight: 500,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              marginTop: 2,
-            }}>Clínica · CRM</div>
-          </div>
+            fontFamily: 'Cormorant Garamond, serif',
+            fontSize: 18,
+            fontWeight: 600,
+            color: 'var(--text-1)',
+            letterSpacing: '0.01em',
+            lineHeight: 1.1,
+          }}>Harmonize</div>
+          <div style={{
+            fontSize: 10,
+            fontWeight: 600,
+            color: 'var(--pink)',
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            marginTop: 2,
+          }}>Clínica · CRM</div>
         </div>
       </div>
 
       {/* Nav */}
-      <nav style={{
-        flex: 1,
-        padding: '16px 12px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 2,
-      }}>
+      <nav style={{ flex: 1, padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: 3 }}>
         <div style={{
-          fontSize: 9,
-          fontWeight: 700,
-          letterSpacing: '0.14em',
-          textTransform: 'uppercase',
-          color: 'var(--text-3)',
-          padding: '0 8px 10px',
+          fontSize: 10, fontWeight: 700,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: 'var(--text-3)', padding: '0 10px 10px',
         }}>Menu</div>
 
         {navItems.map(({ href, icon: Icon, label }) => {
@@ -104,26 +87,21 @@ export default function Sidebar() {
               borderRadius: 'var(--r-sm)',
               fontSize: 13,
               fontWeight: active ? 600 : 400,
-              color: active ? 'var(--gold-light)' : 'var(--text-2)',
-              background: active
-                ? 'linear-gradient(135deg, rgba(201,149,106,0.15), rgba(232,132,122,0.08))'
-                : 'transparent',
-              border: active ? '1px solid var(--gold-border)' : '1px solid transparent',
+              color: active ? 'var(--pink-deep)' : 'var(--text-2)',
+              background: active ? 'var(--pink-soft)' : 'transparent',
+              border: active ? '1px solid var(--pink-pale)' : '1px solid transparent',
               textDecoration: 'none',
-              transition: 'all 0.18s',
-              position: 'relative',
+              transition: 'all 0.15s',
             }}>
               <Icon size={16} strokeWidth={active ? 2.5 : 1.8} />
               {label}
               {active && (
                 <div style={{
-                  position: 'absolute',
-                  right: 10,
-                  width: 5,
-                  height: 5,
+                  marginLeft: 'auto',
+                  width: 6, height: 6,
                   borderRadius: '50%',
-                  background: 'var(--gold)',
-                  boxShadow: '0 0 8px var(--gold)',
+                  background: 'var(--pink)',
+                  boxShadow: '0 0 6px var(--pink)',
                 }} />
               )}
             </Link>
@@ -132,25 +110,18 @@ export default function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div style={{
-        padding: '16px 20px 24px',
-        borderTop: '1px solid var(--border)',
-      }}>
+      <div style={{ padding: '16px 20px 24px', borderTop: '1px solid var(--border)' }}>
         <div style={{
           padding: '12px 14px',
-          background: 'linear-gradient(135deg, rgba(201,149,106,0.08), rgba(232,132,122,0.05))',
+          background: 'var(--pink-soft)',
+          border: '1px solid var(--pink-pale)',
           borderRadius: 'var(--r-sm)',
-          border: '1px solid var(--gold-border)',
         }}>
-          <div style={{
-            fontSize: 11,
-            fontWeight: 700,
-            color: 'var(--gold)',
-            letterSpacing: '0.04em',
-            marginBottom: 3,
-          }}>✦ Harmonize CRM</div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--pink)', marginBottom: 2 }}>
+            ✦ Harmonize CRM
+          </div>
           <div style={{ fontSize: 10, color: 'var(--text-3)', lineHeight: 1.5 }}>
-            Integrado com Baserow<br />e Supabase
+            Baserow + Supabase<br />+ Vercel
           </div>
         </div>
       </div>

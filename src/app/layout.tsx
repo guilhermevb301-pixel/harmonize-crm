@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className="h-full">
-      <body className="grain h-full flex" style={{ background: 'var(--bg-base)' }}>
+      <body className="h-full flex" style={{ background: 'var(--bg)' }}>
         <Sidebar />
-        <main className="flex-1 overflow-auto" style={{ background: 'var(--bg-base)' }}>
+        <main className="flex-1 overflow-auto" style={{ background: 'var(--bg)' }}>
           {children}
         </main>
       </body>

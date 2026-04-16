@@ -33,10 +33,10 @@ export function formatPhone(phone: string | null): string {
 }
 
 export const STAGE_CONFIG: Record<string, { label: string; color: string; bg: string }> = {
-  'Novo Lead':    { label: 'Novo Lead',   color: '#8B80F9', bg: 'rgba(139,128,249,0.12)' },
-  'Em Contato':   { label: 'Em Contato', color: '#7A9AC9', bg: 'rgba(122,154,201,0.12)' },
-  'Agendado':     { label: 'Agendado',   color: '#C9956A', bg: 'rgba(201,149,106,0.12)' },
-  'Atendido':     { label: 'Atendido',   color: '#E8847A', bg: 'rgba(232,132,122,0.12)' },
-  'Convertido':   { label: 'Convertido', color: '#7EB89A', bg: 'rgba(126,184,154,0.12)' },
-  'Perdido':      { label: 'Perdido',    color: '#6B5750', bg: 'rgba(107,87,80,0.15)'   },
+  'Novo Lead':   { label: 'Novo Lead',   color: '#9B80D4', bg: '#F0EAFA' },
+  'Em Contato':  { label: 'Em Contato', color: '#4A8FD4', bg: '#E8F3FF' },
+  'Agendado':    { label: 'Agendado',   color: '#E8709A', bg: '#FFF0F6' },
+  'Atendido':    { label: 'Atendido',   color: '#C94F7C', bg: '#FFE0EE' },
+  'Convertido':  { label: 'Convertido', color: '#3DA080', bg: '#E8FAF4' },
+  'Perdido':     { label: 'Perdido',    color: '#B08898', bg: '#F8F0F4' },
 }

@@ -1,19 +1,17 @@
 import type { Lead, LeadStage } from '@/types'
 
-interface PipelineBarProps {
-  leads: Lead[]
-}
+interface Props { leads: Lead[] }
 
-const STAGES: { key: LeadStage; label: string; color: string; glow: string }[] = [
-  { key: 'Novo Lead',   label: 'Novo Lead',   color: '#8B80F9', glow: 'rgba(139,128,249,0.2)' },
-  { key: 'Em Contato',  label: 'Em Contato',  color: '#7A9AC9', glow: 'rgba(122,154,201,0.2)' },
-  { key: 'Agendado',    label: 'Agendado',    color: '#C9956A', glow: 'rgba(201,149,106,0.2)' },
-  { key: 'Atendido',    label: 'Atendido',    color: '#E8847A', glow: 'rgba(232,132,122,0.2)' },
-  { key: 'Convertido',  label: 'Convertido',  color: '#7EB89A', glow: 'rgba(126,184,154,0.2)' },
-  { key: 'Perdido',     label: 'Perdido',     color: '#6B5750', glow: 'rgba(107,87,80,0.2)'   },
+const STAGES: { key: LeadStage; label: string; color: string; bg: string }[] = [
+  { key: 'Novo Lead',   label: 'Novo Lead',   color: '#B39DDB', bg: '#F0EAFA' },
+  { key: 'Em Contato',  label: 'Em Contato',  color: '#6AABF4', bg: '#E8F3FF' },
+  { key: 'Agendado',    label: 'Agendado',    color: '#F4A7C3', bg: '#FFF0F6' },
+  { key: 'Atendido',    label: 'Atendido',    color: '#E8709A', bg: '#FFE0EE' },
+  { key: 'Convertido',  label: 'Convertido',  color: '#5DBFA0', bg: '#E8FAF4' },
+  { key: 'Perdido',     label: 'Perdido',     color: '#CCAAB8', bg: '#F8F0F4' },
 ]
 
-export default function PipelineBar({ leads }: PipelineBarProps) {
+export default function PipelineBar({ leads }: Props) {
   const counts = STAGES.reduce((acc, s) => {
     acc[s.key] = leads.filter(l => l.etapa_lead === s.key).length
     return acc
@@ -22,29 +20,11 @@ export default function PipelineBar({ leads }: PipelineBarProps) {
   const total = leads.length || 1
 
   return (
-    <div className="card animate-fade-up delay-2" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-        <div>
-          <h3 style={{ fontSize: 18, color: 'var(--text-1)', marginBottom: 4 }}>Pipeline de Leads</h3>
-          <div className="gold-line" />
-        </div>
-        <span style={{
-          fontFamily: 'Cormorant Garamond, serif',
-          fontSize: 28,
-          fontWeight: 500,
-          color: 'var(--gold)',
-          lineHeight: 1,
-        }}>{total}</span>
-      </div>
-
-      {/* Barra segmentada */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      {/* Barra */}
       <div style={{
-        display: 'flex',
-        height: 8,
-        borderRadius: 99,
-        overflow: 'hidden',
-        gap: 2,
-        background: 'var(--bg-elevated)',
+        display: 'flex', height: 10,
+        borderRadius: 99, overflow: 'hidden', gap: 2,
       }}>
         {STAGES.map(s => {
           const pct = (counts[s.key] / total) * 100
@@ -53,47 +33,45 @@ export default function PipelineBar({ leads }: PipelineBarProps) {
             <div key={s.key} style={{
               flex: `0 0 ${pct}%`,
               background: s.color,
-              opacity: 0.85,
               transition: 'flex 0.6s cubic-bezier(0.4,0,0.2,1)',
+              opacity: 0.9,
             }} title={`${s.label}: ${counts[s.key]}`} />
           )
         })}
+        {leads.length === 0 && <div style={{ flex: 1, background: 'var(--border)' }} />}
       </div>
 
       {/* Stage cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, 1fr)',
+        gap: 8,
+      }}>
         {STAGES.map((s, i) => (
           <div key={s.key}
             className="animate-fade-up"
             style={{
-              animationDelay: `${i * 60 + 200}ms`,
-              padding: '12px 14px',
-              background: 'var(--bg-surface)',
-              borderRadius: 'var(--r-sm)',
-              border: `1px solid rgba(255,255,255,0.04)`,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              transition: 'border-color 0.2s',
+              animationDelay: `${i * 50 + 200}ms`,
+              padding: '10px 12px',
+              background: counts[s.key] > 0 ? s.bg : 'var(--surface)',
+              borderRadius: 10,
+              border: `1px solid ${counts[s.key] > 0 ? s.color + '44' : 'var(--border)'}`,
+              display: 'flex', alignItems: 'center', gap: 8,
+              transition: 'all 0.2s',
             }}
           >
             <div style={{
-              width: 10,
-              height: 10,
-              borderRadius: '50%',
-              background: s.color,
-              boxShadow: `0 0 8px ${s.glow}`,
-              flexShrink: 0,
+              width: 8, height: 8, borderRadius: '50%',
+              background: s.color, flexShrink: 0,
+              boxShadow: counts[s.key] > 0 ? `0 0 6px ${s.color}88` : 'none',
             }} />
-            <div style={{ minWidth: 0 }}>
+            <div>
               <div style={{
                 fontFamily: 'Cormorant Garamond, serif',
-                fontSize: 22,
-                fontWeight: 500,
-                color: 'var(--text-1)',
-                lineHeight: 1,
+                fontSize: 20, fontWeight: 600,
+                color: 'var(--text-1)', lineHeight: 1,
               }}>{counts[s.key]}</div>
-              <div style={{ fontSize: 10, color: 'var(--text-3)', fontWeight: 500, marginTop: 2, letterSpacing: '0.03em' }}>
+              <div style={{ fontSize: 10, color: 'var(--text-3)', fontWeight: 500, marginTop: 1 }}>
                 {s.label}
               </div>
             </div>

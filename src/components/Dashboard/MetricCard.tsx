@@ -5,81 +5,66 @@ interface MetricCardProps {
   value: string | number
   subtitle?: string
   icon: LucideIcon
-  accent: 'gold' | 'rose' | 'blush' | 'info'
+  accent: 'pink' | 'lavender' | 'peach' | 'mint'
   delay?: number
 }
 
-const accentMap = {
-  gold:  { icon: 'var(--gold)',    bg: 'rgba(201,149,106,0.12)', glow: 'rgba(201,149,106,0.2)',  border: 'rgba(201,149,106,0.25)' },
-  rose:  { icon: 'var(--rose)',    bg: 'rgba(232,132,122,0.12)', glow: 'rgba(232,132,122,0.18)', border: 'rgba(232,132,122,0.25)' },
-  blush: { icon: 'var(--blush)',   bg: 'rgba(212,132,156,0.12)', glow: 'rgba(212,132,156,0.18)', border: 'rgba(212,132,156,0.25)' },
-  info:  { icon: 'var(--success)', bg: 'rgba(126,184,154,0.12)', glow: 'rgba(126,184,154,0.18)', border: 'rgba(126,184,154,0.25)' },
+const accents = {
+  pink:     { icon: 'var(--pink)',     bg: 'var(--pink-soft)',   border: 'var(--pink-pale)',   shadow: 'rgba(232,112,154,0.15)' },
+  lavender: { icon: 'var(--lavender)', bg: 'var(--lavender-bg)', border: '#E4D9F5',            shadow: 'rgba(179,157,219,0.15)' },
+  peach:    { icon: 'var(--peach)',    bg: 'var(--peach-bg)',    border: '#F8CEBA',            shadow: 'rgba(244,148,106,0.15)' },
+  mint:     { icon: 'var(--mint)',     bg: 'var(--mint-bg)',     border: '#B8E8D8',            shadow: 'rgba(93,191,160,0.15)'  },
 }
 
 export default function MetricCard({ title, value, subtitle, icon: Icon, accent, delay = 0 }: MetricCardProps) {
-  const a = accentMap[accent]
+  const a = accents[accent]
 
   return (
-    <div
-      className="animate-fade-up"
-      style={{
-        animationDelay: `${delay}ms`,
-        background: 'var(--bg-card)',
-        border: `1px solid ${a.border}`,
-        borderRadius: 'var(--r-lg)',
-        padding: '22px 24px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 20,
-        position: 'relative',
-        overflow: 'hidden',
-        transition: 'transform 0.2s, box-shadow 0.2s',
-        cursor: 'default',
-      }}
-    >
-      {/* Glow de fundo */}
+    <div className="animate-fade-up" style={{
+      animationDelay: `${delay}ms`,
+      background: 'var(--surface)',
+      border: `1px solid ${a.border}`,
+      borderRadius: 'var(--r-lg)',
+      padding: '22px 24px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 18,
+      position: 'relative',
+      overflow: 'hidden',
+      boxShadow: `0 4px 20px ${a.shadow}`,
+      transition: 'transform 0.2s, box-shadow 0.2s',
+    }}>
+      {/* Blob de fundo */}
       <div style={{
         position: 'absolute',
-        top: -20,
-        right: -20,
-        width: 100,
-        height: 100,
+        top: -30,
+        right: -30,
+        width: 110,
+        height: 110,
         borderRadius: '50%',
-        background: a.glow,
-        filter: 'blur(30px)',
+        background: a.bg,
+        opacity: 0.7,
         pointerEvents: 'none',
       }} />
 
-      {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative' }}>
-        <span style={{
-          fontSize: 12,
-          fontWeight: 500,
-          color: 'var(--text-2)',
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase',
-        }}>
+        <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-2)', letterSpacing: '0.03em' }}>
           {title}
         </span>
         <div style={{
-          width: 36,
-          height: 36,
-          borderRadius: 10,
+          width: 38, height: 38, borderRadius: 11,
           background: a.bg,
           border: `1px solid ${a.border}`,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
-          <Icon size={16} color={a.icon} strokeWidth={2} />
+          <Icon size={17} color={a.icon} strokeWidth={2} />
         </div>
       </div>
 
-      {/* Value */}
       <div style={{ position: 'relative' }}>
         <div style={{
           fontFamily: 'Cormorant Garamond, serif',
-          fontSize: 42,
+          fontSize: 44,
           fontWeight: 600,
           color: 'var(--text-1)',
           lineHeight: 1,
@@ -88,15 +73,12 @@ export default function MetricCard({ title, value, subtitle, icon: Icon, accent,
           {value}
         </div>
         {subtitle && (
-          <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 6, fontWeight: 500 }}>
+          <div style={{ fontSize: 11, color: 'var(--text-3)', marginTop: 5, fontWeight: 500 }}>
             {subtitle}
           </div>
         )}
-        {/* Gold line */}
         <div style={{
-          marginTop: 14,
-          height: 2,
-          width: 32,
+          marginTop: 14, height: 3, width: 28,
           background: `linear-gradient(90deg, ${a.icon}, transparent)`,
           borderRadius: 99,
         }} />
